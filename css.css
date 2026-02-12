@@ -1,0 +1,22 @@
+body {
+    margin: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    border: 3px solid #0ff; /* cyan border */
+    box-shadow: 0 0 20px #0ff;
+    transition: 0.3s;
+    background: linear-gradient(#111, #222);
+}
+
+/* Hover effect */
+canvas:hover {
+    border-color: #f0f;
+    box-shadow: 0 0 40px #f0f; /* pink neon glow */
+}

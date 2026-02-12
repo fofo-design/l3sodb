@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Musical Devices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><h1>Courts: Musical Devices & Instruments</h1></header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="old.html">Old Songs</a>
+    <a href="new.html">New Songs</a>
+    <a href="gospel.html">Gospel</a>
+    <a href="artists.html">Artists</a>
+    <a href="favorites.html">Favorites</a>
+</nav>
+
+<div class="search-box">
+    <input type="text" id="deviceSearch" placeholder="Search device..." onkeyup="searchDevices()">
+</div>
+
+<div class="container" id="deviceContainer"></div>
+
+<script>
+// Devices array
+const devices = [
+    {id:1, name:"Keyboard / Piano", description:"Used to play melodies and chords.", youtube:"https://www.youtube.com/embed/5Qy7f2m0Ttk"},
+    {id:2, name:"Guitar", description:"String instrument for chords and solos.", youtube:"https://www.youtube.com/embed/0eRJXJj4y6o"},
+    {id:3, name:"Drums / Percussion", description:"Provides rhythm and beat.", youtube:"https://www.youtube.com/embed/8VhgTVrN1y0"},
+    {id:4, name:"Microphone", description:"Used to amplify voice or instruments.", youtube:"https://www.youtube.com/embed/DYcQ4fZTKxk"}
+];
+
+// Display devices
+function displayDevices(list = devices){
+    const container = document.getElementById("deviceContainer");
+    container.innerHTML = "";
+    list.forEach(device=>{
+        container.innerHTML += `
+        <div class="card">
+            <h3>${device.name}</h3>
+            <p>${device.description}</p>
+            <iframe src="${device.youtube}" frameborder="0" allowfullscreen></iframe>
+        </div>`;
+    });
+}
+
+displayDevices();
+
+// Search devices
+function searchDevices(){
+    const input = document.getElementById("deviceSearch").value.toLowerCase();
+    const filtered = devices.filter(d => d.name.toLowerCase().includes(input));
+    displayDevices(filtered);
+}
+</script>
+
+</body>
+</html>

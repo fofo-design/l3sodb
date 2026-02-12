@@ -1,0 +1,594 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Rwandan Historical Figures Puzzle</title> 
+<style> 
+* { 
+margin: 0; 
+padding: 0; 
+box-sizing: border-box; 
+} 
+body { 
+font-family: 'Arial', sans-serif; 
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+min-height: 100vh; 
+display: flex; 
+flex-direction: column; 
+align-items: center; 
+padding: 20px; 
+color: white; 
+} 
+.header { 
+text-align: center; 
+margin-bottom: 20px; 
+} 
+.header h1 { 
+font-size: 2.5em; 
+margin-bottom: 10px; 
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+} 
+.game-info { 
+display: flex; 
+justify-content: space-between; 
+align-items: center; 
+width: 100%; 
+max-width: 600px; 
+margin-bottom: 20px; 
+padding: 15px; 
+background: rgba(255,255,255,0.1); 
+border-radius: 10px; 
+backdrop-filter: blur(10px); 
+} 
+.score-info { 
+font-size: 1.2em; 
+font-weight: bold; 
+} 
+.puzzle-selection { 
+display: flex; 
+gap: 10px; 
+margin-bottom: 20px; 
+flex-wrap: wrap; 
+justify-content: center; 
+} 
+.puzzle-btn { 
+padding: 10px 15px; 
+background: #ff6b6b; 
+color: white; 
+border: none; 
+border-radius: 5px; 
+cursor: pointer; 
+font-weight: bold; 
+transition: all 0.3s; 
+} 
+.puzzle-btn:hover { 
+background: #ff5252; 
+transform: translateY(-2px); 
+} 
+.puzzle-btn.unlocked { 
+background: #4ecdc4; 
+} 
+.puzzle-btn.current { 
+background: #de1a89; 
+color: #333; 
+} 
+.puzzle-btn:disabled { 
+background: #2fdd29; 
+cursor: not-allowed; 
+transform: none; 
+} 
+.game-container { 
+display: flex; 
+gap: 30px; 
+align-items: flex-start; 
+flex-wrap: wrap; 
+justify-content: center; 
+} 
+.puzzle-grid { 
+display: grid; 
+grid-template-columns: repeat(3, 120px); 
+grid-template-rows: repeat(3, 120px); 
+gap: 2px; 
+background: #333; 
+padding: 10px; 
+border-radius: 10px; 
+box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+} 
+.puzzle-piece { 
+width: 120px; 
+height: 120px; 
+border: 2px solid #fff; 
+border-radius: 5px; 
+cursor: pointer; 
+transition: all 0.3s ease; 
+position: relative; 
+overflow: hidden; 
+} 
+.puzzle-piece:hover { 
+transform: scale(1.05); 
+box-shadow: 0 5px 15px rgba(255,255,255,0.3); 
+} 
+.puzzle-piece.movable { 
+box-shadow: 0 0 15px #ffd93d; 
+} 
+.empty-slot { 
+background: rgba(255,255,255,0.1); 
+border: 2px dashed #fff; 
+} 
+.piece-number { 
+position: absolute; 
+top: 5px; 
+left: 5px; 
+background: rgba(0,0,0,0.7); 
+color: white; 
+padding: 2px 6px; 
+border-radius: 3px; 
+font-size: 12px; 
+font-weight: bold; 
+} 
+.reference-image { 
+text-align: center; 
+} 
+.reference-image img { 
+width: 200px; 
+height: 200px; 
+border-radius: 10px; 
+box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+margin-bottom: 15px; 
+} 
+.controls { 
+display: flex; 
+gap: 10px; 
+margin-top: 20px; 
+} 
+.btn { 
+padding: 12px 25px; 
+background: #ff6b6b; 
+color: white; 
+border: none; 
+border-radius: 5px; 
+cursor: pointer; 
+font-weight: bold; 
+transition: all 0.3s; 
+} 
+.btn:hover { 
+background: #ff5252; 
+transform: translateY(-2px); 
+} 
+.btn.success { 
+background: #4ecdc4; 
+} 
+.modal { 
+display: none; 
+position: fixed; 
+z-index: 1000; 
+left: 0; 
+top: 0; 
+width: 100%; 
+height: 100%; 
+background: rgba(0,0,0,0.8); 
+backdrop-filter: blur(5px); 
+} 
+.modal-content { 
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+margin: 5% auto; 
+padding: 30px; 
+border-radius: 20px; 
+width: 80%; 
+max-width: 500px; 
+text-align: center; 
+box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
+animation: modalAppear 0.5s ease; 
+} 
+@keyframes modalAppear { 
+from { opacity: 0; transform: scale(0.8); } 
+to { opacity: 1; transform: scale(1); } 
+} 
+.modal h2 { 
+color: #ffd93d; 
+margin-bottom: 20px; 
+font-size: 2em; 
+} 
+.fun-fact { 
+background: rgba(255,255,255,0.1); 
+padding: 20px; 
+border-radius: 10px; 
+margin: 20px 0; 
+line-height: 1.6; 
+text-align: left; 
+} 
+.close { 
+color: #ffd93d; 
+float: right; 
+font-size: 28px; 
+font-weight: bold; 
+cursor: pointer; 
+line-height: 1; 
+} 
+.close:hover { 
+opacity: 0.7; 
+} 
+.moves-counter { 
+font-size: 1.1em; 
+color: #ffd93d; 
+} 
+.progress-bar { 
+width: 100%; 
+height: 8px; 
+background: rgba(255,255,255,0.2); 
+border-radius: 4px; 
+overflow: hidden; 
+margin-top: 10px; 
+} 
+.progress-fill { 
+height: 100%; 
+background: linear-gradient(90deg, #4ecdc4, #44a08d); 
+width: 0%; 
+transition: width 0.3s ease; 
+} 
+</style> 
+</head> 
+<body> 
+<div class="header"> 
+<h1>🇷🇼 ®️Rwandan Historical Figures Puzzle</h1> 
+<p>Learn about Rwanda's heroes while having fun!</p> 
+</div> 
+<div class="game-info"> 
+<div class="score-info"> 
+Score: <span id="score">0</span> 
+</div> 
+<div class="moves-counter"> 
+Moves: <span id="moves">0</span> 
+</div> 
+<div> 
+Puzzles Unlocked: <span id="unlockedCount">1</span>/10 
+</div> 
+</div> 
+<div class="puzzle-selection"> 
+<button class="puzzle-btn current" onclick="selectPuzzle(0)">Puzzle 1</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(1)" disabled>Puzzle 2</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(2)" disabled>Puzzle 3</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(3)" disabled>Puzzle 4</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(4)" disabled>Puzzle 5</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(5)" disabled>Puzzle 6</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(6)" disabled>Puzzle 7</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(7)" disabled>Puzzle 8</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(8)" disabled>Puzzle 9</button> 
+<button class="puzzle-btn" onclick="selectPuzzle(9)" disabled>Puzzle 10</button> 
+</div> 
+<div class="game-container"> 
+<div class="puzzle-grid" id="puzzleGrid"></div> 
+<div class="reference-image"> 
+<h3>Complete This Image:</h3> 
+<img id="referenceImg" 
+src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI
+geG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAg
+IDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxM
+DAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I
+9IiNGRkQ3MDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvb
+G9yPSIjRkY4QzAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4K
+ICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0idXJsKCNncmFk
+KSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTEwIiBmb250LWZhbWlseT0iQXJpYWwsI
+HNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG
+9yPSJtaWRkbGUiPkhpc3RvcmljYWwgRmlndXJlPC90ZXh0Pgo8L3N2Zz4K" 
+alt="Historical Figure"> 
+<div class="progress-bar"> 
+<div class="progress-fill" id="progressFill"></div> 
+</div> 
+</div> 
+</div> 
+<div class="controls"> 
+<button class="btn" onclick="shufflePuzzle()">🔄 New Game</button> 
+<button class="btn" onclick="showHint()">💡 Hint</button> 
+</div> 
+<div id="winModal" class="modal"> 
+<div class="modal-content"> 
+<span class="close" onclick="closeModal()">&times;</span> 
+<h2>🎉 Congratulations!</h2> 
+<p>You completed the puzzle in <span id="finalMoves"></span> moves!</p> 
+<p>Score: <span id="finalScore"></span> points</p> 
+<div class="fun-fact" id="funFact"></div> 
+<button class="btn success" onclick="nextPuzzle()">Next Puzzle</button> 
+</div> 
+</div> 
+<script> 
+// Historical figures data with fun facts 
+const historicalFigures = [ 
+{ 
+name: "Mutara III Rudahigwa", 
+fact: "King Mutara III Rudahigwa (1913-1959) was the last king of Rwanda 
+before independence. He was known for his progressive vision and efforts to modernize 
+Rwanda. He abolished the practice of ubuhake (cattle feudalism) and promoted education 
+and development throughout the kingdom." 
+}, 
+{ 
+name: "Rosalie Gicanda", 
+fact: "Queen Rosalie Gicanda (1928-1994) was the Queen Mother of Rwanda 
+and wife of King Mutara III Rudahigwa. She was known for her elegance and dedication 
+to Rwandan culture. She worked to preserve traditional Rwandan values while supporting 
+her husband's modernization efforts." 
+}, 
+{ 
+name: "Alexis Kagame", 
+fact: "Alexis Kagame (1912-1981) was a prominent Rwandan historian, 
+linguist, and philosopher. He is considered the father of Rwandan historiography and 
+wrote extensively about Rwandan culture, traditions, and oral history, preserving them 
+for future generations." 
+}, 
+{ 
+name: "Grégoire Kayibanda", 
+fact: "Grégoire Kayibanda (1924-1976) was Rwanda's first elected President 
+after independence in 1962. He led the Hutu Emancipation Movement and played a 
+crucial role in Rwanda's transition from monarchy to republic, serving as president until 
+1973." 
+}, 
+{ 
+name: "Agathe Uwilingiyimana", 
+fact: "Agathe Uwilingiyimana (1953-1994) was Rwanda's first and only female 
+Prime Minister. A teacher by profession, she was known for her commitment to 
+education and women's rights. She courageously advocated for peace and reconciliation 
+during difficult times." 
+}, 
+{ 
+name: "Michel Rwagasana", 
+fact: "Michel Rwagasana was a prominent Rwandan educator and cultural 
+leader who dedicated his life to preserving Rwandan traditions and promoting education. 
+He established several schools and cultural centers throughout Rwanda." 
+}, 
+{ 
+name: "Stephanie Nyombayire", 
+fact: "Stephanie Nyombayire was one of Rwanda's pioneering female leaders in 
+politics and education. She worked tirelessly to promote women's participation in public 
+life and was instrumental in advancing girls' education in Rwanda." 
+}, 
+{ 
+name: "Jean-Baptiste Habyalimana", 
+fact: "Jean-Baptiste Habyalimana was a respected Rwandan intellectual and 
+writer who documented Rwanda's rich cultural heritage. His works on Rwandan literature 
+and folklore remain important resources for understanding Rwanda's cultural identity." 
+}, 
+{ 
+name: "Thaddée Ntihinyurwa", 
+fact: "Thaddée Ntihinyurwa was a prominent religious leader and educator who 
+founded several schools and churches in Rwanda. He played a significant role in 
+promoting literacy and education in rural communities." 
+}, 
+{ 
+name: "Paul Kagame", 
+fact: "Paul Kagame has been the President of Rwanda since 2000. He led the 
+Rwandan Patriotic Front during the 1990s and has been instrumental in Rwanda's 
+remarkable transformation and development, making it one of Africa's most progressive 
+nations." 
+} 
+]; 
+let currentPuzzle = 0; 
+let puzzleState = []; 
+let emptySlot = 8; 
+let moves = 0; 
+let score = 0; 
+let unlockedPuzzles = 1; 
+// Create different colored puzzle pieces for each puzzle 
+function createPuzzleImage(puzzleIndex) { 
+const colors = [ 
+['#FFD700', '#FF8C00'], // Gold gradient 
+['#FF6B6B', '#FF8E53'], // Red-orange gradient 
+['#4ECDC4', '#44A08D'], // Teal gradient 
+['#A8E6CF', '#56AB2F'], // Green gradient 
+['#FF8A80', '#FF5722'], // Light red gradient 
+['#CE93D8', '#8E24AA'], // Purple gradient 
+['#FFB74D', '#F57C00'], // Orange gradient 
+['#81C784', '#388E3C'], // Light green gradient 
+['#64B5F6', '#1976D2'], // Blue gradient 
+['#F06292', '#C2185B']  // Pink gradient 
+]; 
+const canvas = document.createElement('canvas'); 
+canvas.width = 360; 
+canvas.height = 360; 
+const ctx = canvas.getContext('2d'); 
+// Create gradient background 
+const gradient = ctx.createLinearGradient(0, 0, 360, 360); 
+gradient.addColorStop(0, colors[puzzleIndex][0]); 
+gradient.addColorStop(1, colors[puzzleIndex][1]); 
+ctx.fillStyle = gradient; 
+ctx.fillRect(0, 0, 360, 360); 
+// Add figure silhouette 
+ctx.fillStyle = 'rgba(0, 0, 0, 0.3)'; 
+ctx.beginPath(); 
+ctx.arc(180, 120, 60, 0, Math.PI * 2); 
+ctx.fill(); 
+// Add body 
+ctx.fillRect(140, 180, 80, 120); 
+// Add decorative elements 
+ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'; 
+for (let i = 0; i < 5; i++) { 
+ctx.beginPath(); 
+ctx.arc(60 + i * 60, 320, 15, 0, Math.PI * 2); 
+ctx.fill(); 
+} 
+// Add figure name 
+ctx.fillStyle = '#FFFFFF'; 
+ctx.font = 'bold 20px Arial'; 
+ctx.textAlign = 'center'; 
+ctx.fillText(historicalFigures[puzzleIndex].name.split(' ')[0], 180, 340); 
+return canvas.toDataURL(); 
+} 
+function initializePuzzle() { 
+const referenceImg = document.getElementById('referenceImg'); 
+referenceImg.src = createPuzzleImage(currentPuzzle); 
+puzzleState = [0, 1, 2, 3, 4, 5, 6, 7, 8]; 
+shufflePuzzle(); 
+updateMoves(); 
+} 
+function shufflePuzzle() { 
+// Shuffle using valid moves only to ensure solvability 
+emptySlot = 8; 
+moves = 0; 
+updateMoves(); 
+// Perform 100 random valid moves 
+for (let i = 0; i < 100; i++) { 
+const validMoves = getValidMoves(); 
+const randomMove = validMoves[Math.floor(Math.random() * 
+validMoves.length)]; 
+swapPieces(randomMove, emptySlot); 
+} 
+renderPuzzle(); 
+} 
+function getValidMoves() { 
+const validMoves = []; 
+const row = Math.floor(emptySlot / 3); 
+const col = emptySlot % 3; 
+// Check adjacent positions 
+if (row > 0) validMoves.push((row - 1) * 3 + col); // Up 
+if (row < 2) validMoves.push((row + 1) * 3 + col); // Down 
+if (col > 0) validMoves.push(row * 3 + (col - 1)); // Left 
+if (col < 2) validMoves.push(row * 3 + (col + 1)); // Right 
+return validMoves; 
+} 
+function swapPieces(pos1, pos2) { 
+const temp = puzzleState[pos1]; 
+puzzleState[pos1] = puzzleState[pos2]; 
+puzzleState[pos2] = temp; 
+} 
+function renderPuzzle() { 
+const grid = document.getElementById('puzzleGrid'); 
+grid.innerHTML = ''; 
+const puzzleImage = createPuzzleImage(currentPuzzle); 
+for (let i = 0; i < 9; i++) { 
+const piece = document.createElement('div'); 
+piece.className = 'puzzle-piece'; 
+if (puzzleState[i] === 8) { 
+// Empty slot 
+piece.classList.add('empty-slot'); 
+emptySlot = i; 
+} else { 
+// Create piece with image 
+const pieceNumber = puzzleState[i]; 
+const row = Math.floor(pieceNumber / 3); 
+const col = pieceNumber % 3; 
+piece.style.backgroundImage = `url(${puzzleImage})`; 
+piece.style.backgroundSize = '360px 360px'; 
+piece.style.backgroundPosition = `-${col * 120}px -${row * 120}px`; 
+// Add piece number 
+const numberLabel = document.createElement('div'); 
+numberLabel.className = 'piece-number'; 
+numberLabel.textContent = pieceNumber + 1; 
+piece.appendChild(numberLabel); 
+// Add click handler 
+piece.addEventListener('click', () => movePiece(i)); 
+// Highlight movable pieces 
+if (getValidMoves().includes(i)) { 
+piece.classList.add('movable'); 
+} 
+} 
+grid.appendChild(piece); 
+} 
+updateProgress(); 
+} 
+function movePiece(position) { 
+if (getValidMoves().includes(position)) { 
+swapPieces(position, emptySlot); 
+moves++; 
+updateMoves(); 
+renderPuzzle(); 
+if (checkWin()) { 
+setTimeout(() => showWinModal(), 300); 
+} 
+} 
+} 
+function checkWin() { 
+for (let i = 0; i < 8; i++) { 
+if (puzzleState[i] !== i) return false; 
+} 
+return true; 
+} 
+function updateMoves() { 
+document.getElementById('moves').textContent = moves; 
+} 
+function updateProgress() { 
+let correctPieces = 0; 
+for (let i = 0; i < 8; i++) { 
+if (puzzleState[i] === i) correctPieces++; 
+} 
+const progress = (correctPieces / 8) * 100; 
+document.getElementById('progressFill').style.width = progress + '%'; 
+} 
+function showWinModal() { 
+const baseScore = 1000; 
+const movesPenalty = Math.max(0, moves - 20) * 10; 
+const puzzleScore = Math.max(100, baseScore - movesPenalty); 
+score += puzzleScore; 
+document.getElementById('finalMoves').textContent = moves; 
+document.getElementById('finalScore').textContent = puzzleScore; 
+document.getElementById('score').textContent = score; 
+document.getElementById('funFact').innerHTML = ` 
+<h4>${historicalFigures[currentPuzzle].name}</h4> 
+<p>${historicalFigures[currentPuzzle].fact}</p> 
+`; 
+document.getElementById('winModal').style.display = 'block'; 
+// Unlock next puzzle 
+if (currentPuzzle + 1 < 10 && unlockedPuzzles <= currentPuzzle + 1) { 
+unlockedPuzzles = currentPuzzle + 2; 
+updatePuzzleButtons(); 
+} 
+} 
+function closeModal() { 
+document.getElementById('winModal').style.display = 'none'; 
+} 
+function nextPuzzle() { 
+closeModal(); 
+if (currentPuzzle < 9) { 
+selectPuzzle(currentPuzzle + 1); 
+} 
+} 
+function selectPuzzle(puzzleIndex) { 
+if (puzzleIndex < unlockedPuzzles) { 
+currentPuzzle = puzzleIndex; 
+updatePuzzleButtons(); 
+initializePuzzle(); 
+} 
+} 
+function updatePuzzleButtons() { 
+const buttons = document.querySelectorAll('.puzzle-btn'); 
+buttons.forEach((btn, index) => { 
+btn.classList.remove('current', 'unlocked'); 
+if (index < unlockedPuzzles) { 
+btn.disabled = false; 
+if (index === currentPuzzle) { 
+btn.classList.add('current'); 
+} else { 
+btn.classList.add('unlocked'); 
+} 
+} else { 
+btn.disabled = true; 
+} 
+}); 
+document.getElementById('unlockedCount').textContent = unlockedPuzzles; 
+} 
+function showHint() { 
+const correctPositions = []; 
+for (let i = 0; i < 8; i++) { 
+if (puzzleState[i] === i) { 
+correctPositions.push(i + 1); 
+} 
+} 
+if (correctPositions.length === 8) { 
+alert("You've already solved it! Great job!"); 
+} else { 
+alert(`Pieces in correct positions: ${correctPositions.length}/8\nKeep going, 
+you're doing great!`); 
+} 
+} 
+// Initialize the game 
+initializePuzzle(); 
+updatePuzzleButtons(); 
+// Close modal when clicking outside 
+window.onclick = function(event) { 
+const modal = document.getElementById('winModal'); 
+if (event.target === modal) { 
+closeModal(); 
+} 
+} 
+</script> 
+</body> 
+</html>

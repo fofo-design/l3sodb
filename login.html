@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       
+      
+         <title>login form</title>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">
+                    <h2>login form</h2>
+                </div>
+                <div class="body">
+                    <label>
+                    <p>
+                        username:<input type"text" id="username">
+                        </p><p>
+                       password:<input type"text" id="password" >
+                    </p>
+                    
+                    
+                    <p>
+                        <button onclick="check()" id="btn">login</button>
+                    </p>
+                    </label>
+                </div>
+            </div>
+            <script>
+                function check(){
+                   <i> const user=document.getElementById("username").value;
+                  const pwd=document.getElementById("password").value;
+                  </i>
+                    if((user=="florence")&&(pwd=="happy")){
+                        alert("login successful!....");
+                    }else{
+                        alert("login failed!..");
+                    }
+                }
+            </script>
+            <style>
+             header {
+            margin:0px;
+            padding:0px;
+            box-sizing:border-box;
+        }
+        container{
+            margin:30%;
+            padding:2%;
+            background-color:#0bd064;
+        }
+        header{ 
+            background-color:hotpink;
+        padding:5px;
+        }
+        body{
+            background-color:rgb(212, 104, 190);
+            padding:10px;
+        } 
+        input type{
+            color: rgb(26, 198, 198);
+        }
+        </style>
+        </body>
+        </html>

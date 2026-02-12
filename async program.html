@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Async Real Example</title>
+</head>
+<body>
+
+<h2>Async Example</h2>
+
+<p id="time"></p>
+<p id="status">Status: Ready</p>
+<button onclick="loadData()">Load Data</button>
+
+<script>
+  // Clock ikomeza kugenda
+  setInterval(() => {
+    document.getElementById("time").innerText =
+      "Time: " + new Date().toLocaleTimeString();
+  }, 1000);
+
+  // async function
+  async function loadData() {
+    document.getElementById("status").innerText = "Status: Loading...";
+
+    let data = await new Promise((resolve) => {
+      setTimeout(() => {
+        resolve("✅ Data yageze!");
+      }, 3000);
+    });
+
+    document.getElementById("status").innerText = data;
+  }
+</script>
+
+</body>
+</html>

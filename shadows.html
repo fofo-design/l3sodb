@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shadows Multi-Level</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="800" height="500"></canvas>
+<script>
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+let state="menu",level=1,player={x:50,y:250,size:20,speed:4},amani={x:700,y:250,size:20},keys={},missionComplete=false;
+const startBtn={x:300,y:220,w:200,h:60};
+
+document.addEventListener("keydown",e=>keys[e.key]=true);
+document.addEventListener("keyup",e=>keys[e.key]=false);
+canvas.addEventListener("click",e=>{
+  const rect=canvas.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+  if(state==="menu"&&mx>startBtn.x&&mx<startBtn.x+startBtn.w&&my>startBtn.y&&my<startBtn.y+startBtn.h) state="story";
+});
+
+function update(){
+  if(state==="playing"){
+    if(keys["ArrowUp"]) player.y-=player.speed;
+    if(keys["ArrowDown"]) player.y+=player.speed;
+    if(keys["ArrowLeft"]) player.x-=player.speed;
+    if(keys["ArrowRight"]) player.x+=player.speed;
+    if(Math.abs(player.x-amani.x)<25&&Math.abs(player.y-amani.y)<25){
+      missionComplete=true;
+      level<3?state="story":state="victory";
+      if(level<3){level++;player.x=50;player.y=250;}
+    }
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,800,500);
+  if(state==="menu"){
+    ctx.fillStyle="white";ctx.font="40px Arial";ctx.fillText("Shadows of Unity",200,150);
+    ctx.fillStyle="red";ctx.fillRect(startBtn.x,startBtn.y,startBtn.w,startBtn.h);
+    ctx.fillStyle="white";ctx.font="25px Arial";ctx.fillText("START",startBtn.x+60,startBtn.y+38);
+    ctx.font="18px Arial";ctx.fillText("Click START to begin your mission!",220,320);
+  } else if(state==="story"){
+    ctx.fillStyle="white";ctx.font="22px Arial";
+    if(level===1){ctx.fillText("Level 1: Broken Streets",50,150);ctx.fillText("Reach Amani (pink)!",50,190);}
+    if(level===2){ctx.fillText("Level 2: Dark Network",50,150);ctx.fillText("Reach Amani while avoiding enemies!",50,190);}
+    if(level===3){ctx.fillText("Final Level: Central Tower",50,150);ctx.fillText("Reach Amani to win!",50,190);}
+    ctx.fillText("Press ENTER to start level.",50,230);
+    if(keys["Enter"]){missionComplete=false;state="playing";}
+  } else if(state==="playing"){
+    ctx.fillStyle="#111";ctx.fillRect(0,0,800,500);
+    ctx.fillStyle="cyan";ctx.beginPath();ctx.arc(player.x,player.y,player.size,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="pink";ctx.beginPath();ctx.arc(amani.x,amani.y,amani.size,0,Math.PI*2);ctx.fill();
+    if(level===2){ctx.fillStyle="red";ctx.beginPath();ctx.arc(400,200,20,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle="white";ctx.font="18px Arial";ctx.fillText("Mission: Reach Amani!",20,30);
+  } else if(state==="victory"){
+    ctx.fillStyle="white";ctx.font="35px Arial";ctx.fillText("Mission Complete!",250,220);
+    ctx.font="22px Arial";ctx.fillText("Neo-Kigali is safe! Unity wins!",180,260);
+  }
+}
+
+function loop(){update();draw();requestAnimationFrame(loop);}
+loop();
+</script>
+</body>
+</html>

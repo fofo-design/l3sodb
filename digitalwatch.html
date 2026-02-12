@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>digital watch</title>
+        <style>
+           body {
+    margin: 0;
+    height: 100vh;
+    background: #000; /* dark background for contrast */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Balloon container */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    background: pink;
+    border-radius: 50% 50% 50% 50%;
+    animation: floatUp 8s infinite ease-in;
+    box-shadow: inset -5px -10px rgba(255, 182, 193, 0.6);
+}
+
+/* Balloon string */
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    width: 2px;
+    height: 40px;
+    background: white;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    80% {
+        transform: translateY(-100vh) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(0.5);
+        opacity: 0; /* fade out like popping */
+    }
+}
+
+#digital-clock {
+    font-size: 80px;
+    letter-spacing: 6px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc, 0 0 40px #00ffcc;
+    animation: glowPulse 2s infinite alternate;
+    position: relative;   /* make it stackable */
+    z-index: 10;          /* keep it above balloons */
+}
+
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff00ff, #00ffff, #ffff00, #ff4500);
+    background-size: 800% 800%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#digital-clock {
+    font-size: 80px;
+    letter-spacing: 6px;
+    color: #000;            /* black text */
+    text-shadow: none;      /* remove glow */
+    position: relative;
+    z-index: 10;            /* keep it above balloons/background */
+}
+
+
+</style>
+    </head>
+<body>
+
+<div class="balloon" style="left:10%; animation-delay:0s;"></div>
+<div class="balloon" style="left:30%; animation-delay:2s;"></div>
+<div class="balloon" style="left:50%; animation-delay:4s;"></div>
+<div class="balloon" style="left:70%; animation-delay:6s;"></div>
+<div class="balloon" style="left:90%; animation-delay:1s;"></div>
+
+
+    <div id="digital-clock">00:00:00</div>
+    <script>
+        function updateClock(){
+            const now=new Date();
+            let hours=now.getHours();
+            let minutes=now.getMinutes();
+            let seconds=now.getSeconds();
+            //Add lending zero if needed
+            hours=(hours<10)?"0"+hours:hours;
+            minutes=(minutes<10)?"0"+minutes:minutes;
+            seconds=(seconds<10)?"0"+seconds:seconds;
+            const timeString=`${hours}:${minutes}:${seconds}`;
+            document.getElementById(`digital-clock`).textContent=timeString;
+        
+        }
+        //update te clock immediately and then every second 
+         updateClock();
+        setInterval(updateClock,1000);
+    </script>
+</body>

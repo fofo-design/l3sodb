@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simple calculator</title>
+</head>
+<body>
+    <label>enter first number:</label>
+    <input type="text" placeholder="enter first number" id="num1"><br><br>
+    <label>opertor:</label><br><br>
+    <select name="opertor" id="calculate">
+        <option value="+">+</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+        <option value="-">-</option>
+    </select><br><br>
+    <label>enter second number</label>
+    <input type="text" placeholder="enter second number" id="num2">
+    <label>result</label><br><br>
+    <input type="result" placeholder="result">
+    <label>check</label><r></r>
+    <button onclick="check()" id="check">check</button>
+
+<script>
+    function check(){
+        var a=(num1).value;
+        var b=(num2).value;
+        var c=(calculate).value;
+         check()=eval("a+b+c");
+        Document.getElementById("result");
+    
+    }
+</script>
+</body>
+</html>
